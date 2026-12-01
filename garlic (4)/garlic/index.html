@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GARLIC Restaurant</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a class="brand" href="#home">
+                <img src="images/logo.jpeg" alt="GARLIC Logo" class="brand-logo">
+                GARLIC
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#menu">Menu</a>
+                <a href="#tentang">Tentang</a>
+                <a href="#kontak">Kontak</a>
+                <a href="#keranjang" class="nav-cart-btn">
+                    🛒 Keranjang
+                    <span class="cart-badge" id="cartCount">0</span>
+                </a>
+            </div>
+
+            <button class="burger" id="burgerButton"
+                aria-label="Buka menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="home">
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-particles">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+        </div>
+
+        <div class="container hero-content">
+            <p class="eyebrow">✦ WELCOME TO GARLIC RESTAURANT ✦</p>
+            <h1>Cita Rasa <span class="highlight">Nusantara</span><br>yang Tak Terlupakan</h1>
+
+            <p class="hero-text">
+                Sajian autentik dengan bumbu pilihan, disajikan hangat
+                untuk memanjakan setiap momen bersama orang tersayang.
+            </p>
+
+            <div class="hero-cta">
+                <a class="primary-btn" href="#menu">
+                    Jelajahi Menu
+                    <span class="btn-arrow">→</span>
+                </a>
+                <a class="ghost-btn" href="#tentang">Tentang Kami</a>
+            </div>
+        </div>
+
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </header>
+
+    <!-- STATS -->
+    <section class="stats-bar">
+        <div class="container stats-grid">
+            <div class="stat-item">
+                <strong>9+</strong>
+                <span>Menu Pilihan</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <strong>100%</strong>
+                <span>Bahan Segar</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <strong>⭐ 4.9</strong>
+                <span>Rating Pelanggan</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <strong>Fast</strong>
+                <span>Layanan Cepat</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="section" id="menu">
+        <div class="container">
+            <div class="section-header reveal">
+                <p class="section-label">— PILIHAN TERBAIK —</p>
+                <h2>Menu <span class="highlight">GARLIC</span></h2>
+                <p class="section-text">
+                    Nikmati berbagai pilihan makanan dan minuman khas Nusantara
+                    dengan cita rasa yang tak tertandingi.
+                </p>
+            </div>
+
+            <div class="menu-controls reveal">
+                <div class="search-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput"
+                        placeholder="Cari menu favoritmu..."
+                        aria-label="Cari menu">
+                </div>
+
+                <div class="filter-pills">
+                    <button class="pill active" data-category="Semua">Semua</button>
+                    <button class="pill" data-category="Makanan">🍽 Makanan</button>
+                    <button class="pill" data-category="Minuman">🥤 Minuman</button>
+                    <button class="pill" data-category="Camilan">🍟 Camilan</button>
+                </div>
+
+                <select id="categoryFilter" aria-label="Pilih kategori" style="display:none;">
+                    <option value="Semua">Semua Kategori</option>
+                    <option value="Makanan">Makanan</option>
+                    <option value="Minuman">Minuman</option>
+                    <option value="Camilan">Camilan</option>
+                </select>
+            </div>
+
+            <div class="menu-summary reveal">
+                <div class="summary-chip">
+                    <span>📋</span>
+                    <span>Jumlah Menu: <strong id="productCount">0</strong></span>
+                </div>
+                <div class="summary-chip">
+                    <span>📦</span>
+                    <span>Total Stok: <strong id="stockCount">0</strong></span>
+                </div>
+            </div>
+
+            <div class="card-grid" id="productList"></div>
+        </div>
+    </section>
+
+    <!-- KERANJANG -->
+    <section class="section cart-section" id="keranjang">
+        <div class="container">
+            <div class="section-header reveal">
+                <p class="section-label">— PESANANMU —</p>
+                <h2>Keranjang <span class="highlight">Belanja</span></h2>
+                <p class="section-text">
+                    Periksa menu yang sudah kamu pilih sebelum melakukan pemesanan.
+                </p>
+            </div>
+
+            <div class="cart-box reveal">
+                <p id="cartEmptyMsg" class="cart-empty">
+                    <span class="empty-icon">🛒</span>
+                    <span>Keranjangmu masih kosong.</span>
+                    <a href="#menu" class="empty-link">Lihat menu →</a>
+                </p>
+
+                <div id="cartItems"></div>
+
+                <div class="cart-summary">
+                    <p class="cart-total-label">
+                        Total: <strong id="cartTotal">Rp0</strong>
+                    </p>
+                    <div class="cart-actions">
+                        <button type="button" id="clearCartButton" class="outline-btn" disabled>
+                            🗑 Kosongkan
+                        </button>
+                        <button type="button" id="checkoutButton" class="primary-btn" disabled>
+                            Checkout →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHECKOUT -->
+    <section class="section checkout-section" id="checkoutSection" style="display:none;">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">— HAMPIR SELESAI —</p>
+                <h2>Detail <span class="highlight">Pesanan</span></h2>
+                <p class="section-text">
+                    Isi informasi di bawah untuk menyelesaikan pesananmu.
+                </p>
+            </div>
+
+            <div class="checkout-wrapper">
+                <div class="checkout-summary-box">
+                    <h3>🧾 Ringkasan Pesanan</h3>
+                    <div id="checkoutList"></div>
+                    <hr>
+                    <div class="checkout-row total-row">
+                        <strong>Total Pembayaran</strong>
+                        <strong id="checkoutTotal">Rp0</strong>
+                    </div>
+                </div>
+
+                <form id="checkoutForm" class="checkout-form" novalidate>
+                    <div class="form-group">
+                        <label for="customerName">👤 Nama Pemesan *</label>
+                        <input type="text" id="customerName"
+                            placeholder="Masukkan nama kamu"
+                            required autocomplete="name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tableNumber">🪑 Nomor Meja *</label>
+                        <input type="text" id="tableNumber"
+                            placeholder="Contoh: Meja 5" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderNote">📝 Catatan (opsional)</label>
+                        <textarea id="orderNote" rows="3"
+                            placeholder="Contoh: tidak pedas, tambah nasi..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="backToCartButton" class="outline-btn">
+                            ← Kembali
+                        </button>
+                        <button type="submit" class="primary-btn">
+                            Konfirmasi Pesanan ✓
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- TENTANG KAMI -->
+    <section class="section about" id="tentang">
+        <div class="container about-grid">
+            <div class="about-text reveal">
+                <p class="section-label">— CERITA KAMI —</p>
+                <h2>Tentang <span class="highlight">GARLIC</span></h2>
+
+                <p>
+                    GARLIC Restaurant hadir dengan semangat menyajikan hidangan
+                    Nusantara yang kaya cita rasa. Setiap menu diracik dengan
+                    bahan-bahan segar pilihan dan bumbu autentik yang menggugah selera.
+                </p>
+
+                <p>
+                    Kami percaya bahwa makanan bukan sekadar kebutuhan —
+                    ia adalah pengalaman, kenangan, dan kebahagiaan yang
+                    bisa dibagikan bersama.
+                </p>
+
+                <div class="about-features">
+                    <div class="feature-item">
+                        <span class="feature-icon">🌿</span>
+                        <span>Bahan Segar Setiap Hari</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">👨‍🍳</span>
+                        <span>Chef Berpengalaman</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🏡</span>
+                        <span>Suasana Nyaman & Hangat</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">⚡</span>
+                        <span>Pelayanan Cepat & Ramah</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-visual reveal">
+                <div class="about-card-stack">
+                    <div class="about-card-bg"></div>
+                    <div class="about-card-mid"></div>
+                    <div class="about-card-front">
+                        <span class="about-emoji">🧄</span>
+                        <strong>GARLIC</strong>
+                        <p>Restaurant</p>
+                        <span class="about-since">Est. 2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="section contact" id="kontak">
+        <div class="container">
+            <div class="section-header reveal">
+                <p class="section-label">— HUBUNGI KAMI —</p>
+                <h2>Kontak <span class="highlight">GARLIC</span></h2>
+            </div>
+
+            <div class="contact-grid reveal">
+                <div class="contact-card">
+                    <span class="contact-icon">📍</span>
+                    <h4>Lokasi</h4>
+                    <p>Jl. Rasa Nusantara No. 1<br>Indonesia</p>
+                </div>
+
+                <div class="contact-card">
+                    <span class="contact-icon">🕐</span>
+                    <h4>Jam Buka</h4>
+                    <p>Senin – Minggu<br>09:00 – 22:00 WIB</p>
+                </div>
+
+                <div class="contact-card">
+                    <span class="contact-icon">📞</span>
+                    <h4>Telepon</h4>
+                    <p>+62 812 3456 7890</p>
+                </div>
+
+                <div class="contact-card">
+                    <span class="contact-icon">📧</span>
+                    <h4>Email</h4>
+                    <p>hello@garlicrestaurant.id</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="brand-icon">🧄</span>
+                <strong>GARLIC</strong>
+                <p>Cita Rasa Nusantara</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#menu">Menu</a>
+                <a href="#tentang">Tentang</a>
+                <a href="#kontak">Kontak</a>
+            </div>
+
+            <p class="footer-copy">
+                &copy; 2026 GARLIC Restaurant. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- LANGFLOW AI CHATBOX GARLIC -->
+    <script src="https://cdn.jsdelivr.net/gh/langflow-ai/langflow-embedded-chat@v1.0.8/dist/build/static/js/bundle.min.js"></script>
+
+    
+<langflow-chat
+    window_title="GARLIC Assistant 🧄"
+    flow_id="061fd9b1-256d-4b35-9533-078bf17c22a2"
+    host_url="https://cartload-canary-tackle.ngrok-free.dev"
+    api_key="sk-emlWlZW8bK-4X5TpjGv_U-LI5sNjxtEKwLMm5i8WC0k"
+    chat_input_field="input_value"
+    tweaks="{}"
+    chat_position="top-left"
+    width="300"
+    height="430"
+    start_open="false"
+    online="true"
+    placeholder="Tulis pesan kamu di sini..."
+    chat_trigger_style='{"backgroundColor":"transparent","border":"none","borderRadius":"50%","padding":"0","width":"64px","height":"64px"}'
+    chat_window_style='{"backgroundColor":"#FFFFFF","border":"1px solid #C6A15B","borderRadius":"20px","boxShadow":"0 8px 32px rgba(0,0,0,0.25)","color":"#17130D"}'
+    bot_message_style='{"backgroundColor":"#F3EFE6","color":"#17130D","borderRadius":"14px"}'
+    user_message_style='{"backgroundColor":"#C6A15B","color":"#17130D","borderRadius":"14px"}'
+    input_style='{"border":"1px solid #C6A15B","borderRadius":"14px"}'
+    send_button_style='{"backgroundColor":"#C6A15B","color":"#17130D"}'
+>
+</langflow-chat>
+
+
+    <!-- Inject logo ke tombol chatbox -->
+    <script>
+        (function () {
+            const LOGO = "images/logo.jpeg";
+
+            function injectLogo() {
+                const widget = document.querySelector("langflow-chat");
+                if (!widget) return false;
+
+                const root = widget.shadowRoot;
+                if (!root) return false;
+
+                // Cari semua tombol di dalam shadow DOM
+                const buttons = root.querySelectorAll("button");
+                let found = false;
+
+                buttons.forEach(function (btn) {
+                    // Tombol trigger biasanya posisi fixed / absolute di pojok
+                    const style = window.getComputedStyle(btn);
+                    const isFloating =
+                        style.position === "fixed" ||
+                        style.position === "absolute" ||
+                        btn.className.includes("chat") ||
+                        btn.className.includes("trigger") ||
+                        btn.className.includes("button");
+
+                    if (isFloating || buttons.length === 1) {
+                        btn.style.cssText = `
+                            background: transparent !important;
+                            border: none !important;
+                            padding: 0 !important;
+                            width: 64px !important;
+                            height: 64px !important;
+                            border-radius: 50% !important;
+                            cursor: pointer !important;
+                            overflow: hidden !important;
+                            box-shadow: 0 4px 20px rgba(0,0,0,0.35) !important;
+                        `;
+
+                        // Hanya inject kalau belum ada img logo
+                        if (!btn.querySelector("img.garlic-logo")) {
+                            btn.innerHTML = "";
+                            const img = document.createElement("img");
+                            img.src = LOGO;
+                            img.className = "garlic-logo";
+                            img.alt = "GARLIC";
+                            img.style.cssText = "width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;pointer-events:none;";
+                            btn.appendChild(img);
+                        }
+                        found = true;
+                    }
+                });
+
+                return found;
+            }
+
+            // Coba inject setiap 300ms sampai berhasil (max 15 detik)
+            let tries = 0;
+            const timer = setInterval(function () {
+                tries++;
+                if (injectLogo() || tries > 50) clearInterval(timer);
+            }, 300);
+        })();
+    </script>
+
+    <!-- MODAL SUKSES -->
+    <div class="modal-overlay" id="successModal" role="dialog"
+        aria-modal="true" aria-labelledby="modalTitle">
+
+        <div class="modal-content">
+            <div class="modal-icon">🎉</div>
+            <h2 id="modalTitle">Pesanan Berhasil!</h2>
+            <p>Terima kasih! Pesananmu sedang kami siapkan dengan sepenuh hati.</p>
+
+            <div class="modal-detail">
+                <div class="modal-row">
+                    <span>👤 Nama</span>
+                    <strong id="modalOrderName">—</strong>
+                </div>
+                <div class="modal-row">
+                    <span>🪑 Meja</span>
+                    <strong id="modalOrderTable">—</strong>
+                </div>
+            </div>
+
+            <div class="modal-items" id="modalOrderItems"></div>
+
+            <div class="modal-total">
+                Total: <strong id="modalOrderTotal">Rp0</strong>
+            </div>
+
+            <button type="button" id="closeModalButton" class="primary-btn">
+                Kembali ke Beranda 🏠
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>
